@@ -1,0 +1,13 @@
+id: your-part-id
+category: skills          # skills | mcp | prompts | scaffolds | snippets | ui | pipelines | evals | recipes
+title: 一句话标题
+summary: 它做什么，一句话
+status: draft             # draft | verified | deprecated
+use_when: 什么时候用
+avoid_when: 什么时候别用
+deps: []                  # 依赖写死，含版本；无依赖写 []
+tags: []
+verified_at: null         # YYYY-MM-DD，实跑过才填
+verified_by: null
+overturn_log: []          # 推翻记录：- { date: YYYY-MM-DD, reason: 为什么不再可用 }
+replaced_by: null
