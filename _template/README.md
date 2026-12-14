@@ -2,6 +2,8 @@
 
 > 一句话说清它做什么。
 
+> `meta.yaml` 的 `category` = 它怎么被拿起来，`domain` = 它能干哪一类活。两维都要填；拿不准查 `CONTRIBUTING.md` 的「选对形态」。
+
 ## 什么时候用
 
 -

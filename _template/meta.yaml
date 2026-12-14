@@ -1,5 +1,6 @@
 id: your-part-id
-category: skills          # skills | mcp | prompts | scaffolds | snippets | ui | pipelines | evals | recipes
+category: skills          # skills | mcp | prompts | components | adapters | ui | snippets | data | scaffolds | pipelines | evals | recipes
+domain: text              # text | vision | docs | audio | video | web | storage | ai | devtools | security | i18n | general
 title: 一句话标题
 summary: 它做什么，一句话
 status: draft             # draft | verified | deprecated
