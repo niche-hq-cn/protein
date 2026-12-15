@@ -1,0 +1,23 @@
+# Core converter dependencies
+pymupdf>=1.25,<3     # imported as `pymupdf` — PDF text/image/bookmark extraction. Floor: the test
+                     # suite passes from 1.25.0 (1.24.x fails one run-in-glossary check); ceiling:
+                     # a 3.x may drop the API this code uses
+pdfplumber>=0.10      # table extraction from PDF pages
+Pillow>=10.0          # image mode conversion / inversion (scan_fix_negatives.py)
+numpy>=1.24           # image histogram checks (scan_fix_negatives.py)
+
+# Optional extras — listed as COMMENTS on purpose: `pip install -r requirements.txt`
+# does NOT install any of them. Install by hand only if you use the matching feature.
+#   epub conversion (convert.py convert_epub)     -> requires the `pandoc` CLI on PATH (not a pip package)
+#   Surya OCR fallback (convert.py surya_ocr_pdf) -> a Surya OCR install in a separate venv,
+#                                                     configured via SURYA_VENV_PY / SURYA_ADAPTER
+#   ollama vision verification (scan_fix_negatives.py --verify-dark) -> requests, plus a local
+#                                                     ollama server with a vision model pulled
+#       requests>=2.31
+#   semantic search: none here. vault-search indexes the corpus folder and brings its own
+#                                                     dependencies (docs/setup-details.md, Step 5).
+#                                                     Only the deprecated INDEXER_SCRIPT route's
+#                                                     coverage audit (post_convert.py --audit) imports:
+#       lancedb
+#
+# `pip install -e .` (pyproject.toml) installs the same core set plus the t2n-* commands.

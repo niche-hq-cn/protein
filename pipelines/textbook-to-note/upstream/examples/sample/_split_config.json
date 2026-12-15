@@ -1,0 +1,8 @@
+{
+  "OpenStax_Anatomy-and-Physiology-Ch1_1e_2013": {
+    "retitle": {
+      "Glossary": "Key Terms"
+    },
+    "reason": "The outline calls the last section 'Glossary'; the page heading reads 'KEY TERMS', so the title check would not find it."
+  }
+}

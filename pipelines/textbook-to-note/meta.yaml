@@ -1,0 +1,47 @@
+kind: product             # product = 整品页（完整工具 + 拆解组件）；单条零件不写此项
+id: textbook-to-note
+category: pipelines
+domain: docs
+title: 教材 PDF/EPUB → 带页码锚点、表格与图引标记的可检索 markdown 流水线
+summary: 本地优先、几乎不烧 token 地把自有 PDF/EPUB 教材转成可 grep 的 markdown，并配有静默失败检测、双栏阅读序、表格质量闸门与插图 QC 几何匹配。
+
+upstream:                 # 完整工具的来源与存放
+  name: textbook-to-note
+  repo: https://github.com/drpwchen/textbook-to-note
+  version: 1.0.1+7a06429a309faf75e49a0de72ed3bc926001754e
+  license: MIT
+  retrieved_at: 2026-12-15
+  vendored_path: upstream/
+  modified: false
+
+decomposition:
+  components: []          # 组件 id 列表，必须与 components/ 下的子目录一一对应
+  status: draft           # draft（部分拆出） | partial（主链路已拆出） | complete（全链路可装配）
+  undecomposed:
+    - 交互式笔记写作工作流（workflows/note-writing.md + skills/，属 prompts 形态）
+    - OCR 阶梯（Surya / PaddleOCR-VL / 本地视觉模型 / 前沿视觉，需独立 venv 与 GPU）
+    - 语义检索与索引（上游明确不带索引器，实现位于 ask-your-library）
+    - 表格带外复核队列的模型侧二次判定（BYO 模型，非确定性代码）
+
+status: draft
+use_when: 手上有自有 PDF/EPUB 教材，要把它变成可被 AI 检索、逐条可引用（书+章）的语料或笔记，且希望转换阶段不烧 LLM token
+avoid_when: 只需要其中一块能力（如"判断一页文本是否抽取失败"）时，直接取对应组件，不必读整品；没有合法来源的教材、或需要在线托管服务时不要用
+deps:
+  - python>=3.10
+  - pymupdf>=1.25,<3
+  - pdfplumber>=0.10
+  - Pillow>=10.0
+  - numpy>=1.24
+tags:
+  - pdf
+  - epub
+  - ocr
+  - markdown
+  - table-extraction
+  - figure-extraction
+  - citations
+  - local-first
+verified_at: null         # 组件尚未开拆，未实跑
+verified_by: null
+overturn_log: []
+replaced_by: null
