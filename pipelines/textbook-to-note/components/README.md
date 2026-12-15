@@ -10,19 +10,21 @@
 
 ## 组件表
 
-> 尚未开始拆解（`decomposition.status = draft`，组件数 0）。按 `CONTRIBUTING.md` 纪律，一次只拆一个能跑通的组件，拆完一个补一行。
+> 当前 `decomposition.status = draft`，已拆出 1 个组件。按 `CONTRIBUTING.md` 纪律，一次只拆一个能跑通的组件，拆完一个补一行。
 
 | 组件 | 职责（一句话） | 输入 → 输出 | 上游对应 | 依赖其他组件 | 状态 |
 |---|---|---|---|---|---|
-| _（暂无）_ | | | | | |
+| [fake-table-demote](fake-table-demote/component.md) | 判定竖线表格块是不是真表格，把单列 / 空单元格为主 / 断词碎片三类伪表降级成纯文本行 | `markdown string` → `(new_text, counts)` | `upstream/converter/strip_fake_tables.py#classify` | 无 | 已实跑 2026-12-15 |
 
 ## 装配顺序
 
 ```
-待第一个组件拆出后填写
+PDF/EPUB ──[阶段组件，未拆]──> 原样 markdown ──[fake-table-demote]──> 干净语料
+                                                      │
+                                                      └─> 传给笔记写作工作流（未拆，属 prompts 形态）
 ```
 
-必须先跑的组件：待定。可选的组件：待定。
+必须先跑：转换阶段（未拆）。可选：`fake-table-demote` 是纯清理环，可跳过，跳过则伪表留在语料里。
 
 ## 未拆出
 

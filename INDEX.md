@@ -17,7 +17,7 @@
 
 | tool-id | category | domain | 上游 | 组件数 | decomp | 状态 |
 |---|---|---|---|---|---|---|
-| _（暂无，等第一个整品）_ | | | | 0 | | |
+| [textbook-to-note](pipelines/textbook-to-note/README.md) | pipelines | docs | [drpwchen/textbook-to-note](https://github.com/drpwchen/textbook-to-note) MIT | 1 | draft | draft |
 
 ## 覆盖矩阵：形态 × 能力域
 

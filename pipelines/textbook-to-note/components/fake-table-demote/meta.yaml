@@ -1,0 +1,29 @@
+kind: component
+id: fake-table-demote
+from_tool: textbook-to-note
+category: pipelines
+domain: docs
+title: 伪表判定与降级（把页眉/图表标签造成的假表格还原成纯文本）
+summary: 吃一段 markdown，判定每个竖线表格块是不是真表格，把单列、空单元格为主、断词碎片三类伪表降级为纯文本行，内容一个词不丢。
+role_in_product: 转换后清理环（对应 PRODUCT-IDEA 的"表格保真"一环，位于 PDF 抽表之后、写入语料之前）
+upstream_ref: upstream/converter/strip_fake_tables.py#classify
+status: draft
+use_when: 语料里的表格数明显虚高、怀疑页眉与图表坐标轴标签被误判成表格，且要求降级后内容仍可被 grep 检索
+avoid_when: 需要抽表格结构或修单元格内容；输入是 PDF 页对象而非 markdown；只需要判断"这一页有没有表"（那是别的组件）
+inputs:
+  - { name: text, type: "string", required: true, note: "UTF-8 markdown 片段或整篇，仅识别竖线块" }
+outputs:
+  - { name: new_text, type: "string", note: "降级后文本，未命中块逐字节原样保留" }
+  - { name: counts, type: "dict", note: "single-column / mostly-empty / word-split / kept 四项计数" }
+deps: []
+depends_on_components: []
+portable: true
+tags:
+  - markdown
+  - table
+  - cleanup
+  - post-processing
+verified_at: 2026-12-15
+verified_by: main-agent
+overturn_log: []
+replaced_by: null

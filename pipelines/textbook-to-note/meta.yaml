@@ -15,7 +15,8 @@ upstream:                 # 完整工具的来源与存放
   modified: false
 
 decomposition:
-  components: []          # 组件 id 列表，必须与 components/ 下的子目录一一对应
+  components:             # 组件 id 列表，必须与 components/ 下的子目录一一对应
+    - fake-table-demote
   status: draft           # draft（部分拆出） | partial（主链路已拆出） | complete（全链路可装配）
   undecomposed:
     - 交互式笔记写作工作流（workflows/note-writing.md + skills/，属 prompts 形态）
