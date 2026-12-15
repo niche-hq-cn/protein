@@ -1,0 +1,39 @@
+kind: component
+id: pdf-page-reading-order
+from_tool: textbook-to-note
+category: pipelines
+domain: docs
+title: PDF 单页文本抽取与阅读序还原（双栏、连字、断词、图表引用锚点）
+summary: 输入一个 PDF 页对象，输出该页可 grep 的正文：双栏按左栏到底再右栏、偏心栏用真实中缝复核、连字与行尾断词接回、图/表引用就地插入页码锚点；判不准就退回原序。
+role_in_product: 转换主链的核心环（对应 PRODUCT-IDEA 的"顺序与可检索"一环），是整个产品的价值前提：顺序错了后面全部静默出错
+upstream_ref: upstream/converter/convert.py#render_page_text
+status: draft
+use_when: 要把 PDF/EPUB 教材转成可检索语料，且不能接受双栏错序、连字导致 grep 失配、引用无页码锚点
+avoid_when: 需要抽表格结构；PDF 是扫描件没有文本层（需先 OCR）；需要切章或写文件（属转换主链编排）
+inputs:
+  - { name: page, type: "pymupdf.Page", required: true, note: "已打开文档的页对象" }
+  - { name: page_num, type: "int", required: true, note: "1-based 页码，写入引用锚点" }
+  - { name: column_sort, type: "bool", required: false, note: "默认 True；对应上游 T2N_COLUMN_SORT=1" }
+  - { name: gutter_check, type: "bool", required: false, note: "默认 True；对应上游 T2N_COLUMN_GUTTER_CHECK=1" }
+  - { name: enable_runin, type: "bool", required: false, note: "默认 False；对应上游 T2N_RUNIN_PAIRS（默认关）" }
+outputs:
+  - { name: text, type: "string", note: "该页正文，含 <!-- REF: ... --> 锚点" }
+  - { name: refs, type: "int", note: "该页去重后的图/表引用个数" }
+deps:
+  - "pymupdf>=1.24"
+depends_on_components: []
+portable: true
+tags:
+  - pdf
+  - reading-order
+  - two-column
+  - ligature
+  - hyphenation
+  - citations
+verified_at: 2026-12-15
+verified_by: main-agent
+measured:
+  synthetic_two_column: "退出码 0；输入流 R1..R6→L1..L6，输出 L1..L6→R1..R6"
+  openstax_ch1_33pages: "字符 86976，图/表引用 40 处，判定可重排 4 页（p27/p31/p32/p33）"
+overturn_log: []
+replaced_by: null

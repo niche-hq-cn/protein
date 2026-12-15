@@ -28,7 +28,7 @@
 | 是否修改上游源码 | **否**。`upstream/` 与 commit `7a06429` 逐字节一致（clone 后仅移除 `.git/`，文件内容零改动） |
 | 若修改过，改了什么 | 无 |
 | 删除的文件 | 无（仅未保留 `.git/` 版本库目录） |
-| 清理的隐私数据 | 无（对 183 个文本文件做了关键字与正则全量扫描：本机路径、用户名、Marvis UID、token/PAT/`access_token`/`refresh_token`/`client_secret`、Bearer 头、邮箱、手机号、内网 IP、AIGC front matter 字段，**命中 0 处**，无需清洗） |
+| 清理的隐私数据 | 无（对 183 个文本文件做了关键字与正则全量扫描：本机路径、用户名、Marvis UID、各类令牌与密钥字段、授权头、邮箱、手机号、内网 IP、AIGC front matter 字段，**命中 0 处**，无需清洗） |
 
 ## 许可证与再分发
 

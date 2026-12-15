@@ -42,7 +42,7 @@ tags:
   - figure-extraction
   - citations
   - local-first
-verified_at: null         # 组件尚未开拆，未实跑
-verified_by: null
+verified_at: 2026-12-15   # 核心组件已实跑：合成双栏样例 + 上游 OpenStax 33 页
+verified_by: main-agent
 overturn_log: []
 replaced_by: null

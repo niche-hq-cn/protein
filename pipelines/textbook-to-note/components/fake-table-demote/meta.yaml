@@ -5,9 +5,9 @@ category: pipelines
 domain: docs
 title: 伪表判定与降级（把页眉/图表标签造成的假表格还原成纯文本）
 summary: 吃一段 markdown，判定每个竖线表格块是不是真表格，把单列、空单元格为主、断词碎片三类伪表降级为纯文本行，内容一个词不丢。
-role_in_product: 转换后清理环（对应 PRODUCT-IDEA 的"表格保真"一环，位于 PDF 抽表之后、写入语料之前）
+role_in_product: 备用清理环（非核心）。语料表格数虚高时的可选清理，跳过不影响正文正确性；核心组件是 pdf-page-reading-order
 upstream_ref: upstream/converter/strip_fake_tables.py#classify
-status: draft
+status: standby
 use_when: 语料里的表格数明显虚高、怀疑页眉与图表坐标轴标签被误判成表格，且要求降级后内容仍可被 grep 检索
 avoid_when: 需要抽表格结构或修单元格内容；输入是 PDF 页对象而非 markdown；只需要判断"这一页有没有表"（那是别的组件）
 inputs:
