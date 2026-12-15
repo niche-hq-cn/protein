@@ -1,0 +1,22 @@
+kind: component           # component = 产品拆解产物（归属于某个 tool-id）
+id: your-component-id
+from_tool: your-tool-id   # 所属整品页
+category: components      # 建议与上级整品页保持一致的形态归属
+domain: docs              # 该组件自己干的那类活，可与上级不同
+title: 一句话标题
+summary: 它把什么输入变成什么输出，一句话
+role_in_product: 它在原产品链路里负责哪一环   # 对应 PRODUCT-IDEA 的第 3、4 节
+upstream_ref: null        # 上游对应的文件 / 类 / 函数，例：upstream/src/parser.js#parseBlock
+status: draft             # draft | verified | deprecated
+use_when: 什么时候用
+avoid_when: 什么时候别用
+inputs: []                # - { name: input, type: "string|Buffer", required: true, note: "UTF-8" }
+outputs: []               # - { name: blocks, type: "array", note: "有序段落" }
+deps: []                  # 依赖写死，含版本
+depends_on_components: []  # 只写数据依赖，不写代码依赖
+portable: true            # 搬到别的项目是否需要改代码；true 表示不用改
+tags: []
+verified_at: null         # YYYY-MM-DD，实跑 example.md 通过才填
+verified_by: null
+overturn_log: []          # - { date: YYYY-MM-DD, reason: 为什么不再可用 }
+replaced_by: null

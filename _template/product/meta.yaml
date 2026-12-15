@@ -1,0 +1,30 @@
+kind: product             # product = 整品页（完整工具 + 拆解组件）；单条零件不写此项
+id: your-tool-id
+category: components      # 与一级形态目录一致：skills | mcp | prompts | components | adapters | ui | snippets | data | scaffolds | pipelines | evals | recipes
+domain: docs              # text | vision | docs | audio | video | web | storage | ai | devtools | security | i18n | general
+title: 一句话标题
+summary: 这个产品做什么，一句话
+
+upstream:                 # 完整工具的来源与存放
+  name: 上游产品名
+  repo: https://...       # 上游仓库 / 官网
+  version: null           # 版本号或 commit
+  license: null           # 必须明确；许可证不明的一律不收
+  retrieved_at: null      # YYYY-MM-DD
+  vendored_path: upstream/  # 完整工具原样存放位置
+  modified: false         # 上游源码是否被改动；应为 false，改动必须写进 SOURCE.md
+
+decomposition:
+  components: []          # 组件 id 列表，必须与 components/ 下的子目录一一对应
+  status: draft           # draft（部分拆出） | partial（主链路已拆出） | complete（全链路可装配）
+  undecomposed: []        # 明确没拆出来的部分，例：- 界面层（未拆，属 ui 形态另议）
+
+status: draft             # draft | verified | deprecated
+use_when: 什么时候用这个整品页
+avoid_when: 什么时候别用（只要一个能力就去取组件，不必读整品）
+deps: []                  # 运行完整工具所需依赖，版本写死
+tags: []
+verified_at: null         # YYYY-MM-DD，组件全部实跑过才填
+verified_by: null
+overturn_log: []          # - { date: YYYY-MM-DD, reason: 为什么不再可用 }
+replaced_by: null
